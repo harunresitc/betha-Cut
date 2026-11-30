@@ -27,7 +27,7 @@ Temel işlevler internet bağlantısı gerektirmez; yalnızca açılışta iste�
 ---
 
 ## 📸 Ekran Görüntüleri
-
+<img width="1422" height="952" alt="Ekran-goruntusu-2026-10-30-230334-1" src="https://github.com/user-attachments/assets/da9dbea1-a618-4faa-8c9a-2f6cd56fa126" />
 > *Ekran görüntüleri buraya eklenecek*
 
 ---
