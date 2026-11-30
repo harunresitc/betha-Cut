@@ -1,37 +1,163 @@
-# betha-Cut
-Tamamen yerel çalışan, koyu temalı, modern bir masaüstü ses kırpma uygulaması.
-PySide6 arayüzü ve FFmpeg ses motoru kullanır. Temel işlevler internet
-bağlantısı gerektirmez; yalnızca açılışta isteğe bağlı sürüm denetimi için
-uzak API'ye bağlanır. Sistemde FFmpeg yoksa ve pakete gömülü araç
-bulunmuyorsa, uygulama araçları ilk çalıştırmada bir kerelik olarak indirir.
-Veritabanı, kullanıcı hesabı, reklam veya telemetri içermez.
+# betha Cut
 
-## Özellikler
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Python](https://img.shields.io/badge/python-3.10+-green.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
+![License](https://img.shields.io/badge/license-Proprietary-red.svg)
 
-- MP3, WAV, FLAC, OGG, M4A, AAC, OPUS ve AIFF dosyalarını açma
-- Dosyadan gerçekten çözülen genlik verisiyle dalga formu çizimi
-- Başlangıç/bitiş işaretçilerini fareyle sürükleme, dalga formunu sürükleyerek seçim yapma
-- Dalga formunda yakınlaştırma (tekerlek veya kaydırıcı), Shift + sürükleme,
-  yatay iki parmak kaydırma veya alt kaydırma çubuğu ile gezinme
-- Zaman alanları, seçim ve dalga formu arasında çift yönlü senkronizasyon
-- Yalnızca seçilen bölümü oynatma; seçim sonunda otomatik durma
-- Oynat/duraklat/durdur, seçim başına/sonuna gitme, ses seviyesi
-- Dalga formuna tıklayarak oynatma konumunu taşıma; Boşluk tuşuyla
-  tıklanan andan oynatma/duraklatma
-- Gerçek kırpma ve yeniden kodlama: MP3, WAV, FLAC, OGG, M4A
-- MP3 ve M4A için bitrate seçimi; WAV/FLAC için bitrate kontrolü gizlenir
-- Orijinal dosyayı asla değiştirmeme, geçici dosya ile güvenli yazma
-- Var olan çıktı için üzerine yazma onayı
-- Uzun işlemlerde arka plan işçileri, ilerleme çubuğu ve iptal edilebilir kapanış
-- Çok dilli arayüz: yerleşik Türkçe ve İngilizce; JSON dosyası yükleyerek
-  yeni dil ekleme, dil değişimini çalışma anında tüm arayüze uygulama
-- Dosya / Düzen / Yardım menüleri; Hakkında penceresinde iletişim ve web
-  bağlantıları; "Tümünü Seç" ile dalga formunda dosyanın tamamını seçme
-- Açılışta arka planda yeni sürüm denetimi; güncelleme varsa sürüm notlarıyla
-  **İndir** / **İptal** penceresi (İndir, indirme sayfasını tarayıcıda açar)
-- FFmpeg sistemde yoksa, SHA-256 doğrulamalı ve ilerleme göstergeli bir
-  kerelik araç indirme; araçlar kullanıcı klasöründe saklanır
-- Beklenmeyen hatalarda kullanıcı dostu pencere, açılır teknik ayrıntılar,
-  dönen günlük dosyası ve "Geliştiriciye Bildir" butonu
-- QtAwesome (Font Awesome 5) ikonları
-- Tek dosya düzenleme; yeni dosya açıldığında önceki güvenle kapatılır
+**Tamamen yerel çalışan, koyu temalı, modern bir masaüstü ses kırpma uygulaması.**
+
+Temel işlevler internet bağlantısı gerektirmez; yalnızca açılışta isteğe bağlı sürüm denetimi için uzak API'ye bağlanır.
+
+---
+
+## ✨ Özellikler
+
+- 🎵 **Desteklenen formatlar**: MP3, WAV, FLAC, OGG, M4A, AAC, OPUS, AIFF
+- 📊 **Gerçek dalga formu**: Ses dosyasından çözülen genlik verisiyle profesyonel görselleştirme
+- 🖱️ **Fareyle düzenleme**: Başlangıç/bitiş işaretçilerini sürükleme, dalga formu seçimi
+- 🔍 **Zoom ve gezinme**: Fare tekerleği, Shift + sürükleme, yatay kaydırma
+- ▶️ **Gerçek oynatma**: Seçili bölümü dinleme, oynat/duraklat/durdur
+- ✂️ **Hassas kırpma**: FFmpeg ile gerçek kırpma ve yeniden kodlama
+- 🎨 **Modern arayüz**: Koyu tema, QtAwesome ikonları
+- 🌍 **Çok dilli**: Türkçe ve İngilizce (JSON ile yeni dil ekleme)
+- 🔄 **Otomatik güncelleme**: Açılışta arka planda yeni sürüm denetimi
+- 🔒 **Güvenli**: Orijinal dosyayı asla değiştirmez
+
+---
+
+## 📸 Ekran Görüntüleri
+
+> *Ekran görüntüleri buraya eklenecek*
+
+---
+
+
+---
+
+## 📦 Paketlenmiş Sürümler
+
+https://bethateknoloji.com.tr/betha-cut/
+
+## 🔧 Teknik Detaylar
+
+### Ses Motoru
+
+- **FFmpeg**: Ses çözme, metadata okuma, kırpma ve dışa aktarma
+- **QtMultimedia**: Oynatma motoru
+- **NumPy**: Dalga formu verisi işleme
+
+### FFmpeg Keşif Sırası
+
+1. `SESKIRPICI_FFMPEG` / `FFMPEG_BINARY` ortam değişkenleri
+2. `bin/<platform>/` (ör. `bin/windows-x64/`)
+3. Kullanıcı araç klasörü (otomatik indirilen)
+4. `bin/` klasörü
+5. `PATH` ve yaygın kurulum dizinleri
+
+### Araç İndirme
+
+Sistemde FFmpeg yoksa ve pakete gömülü değilse:
+- Otomatik indirme penceresi
+- SHA-256 doğrulaması
+- İlerleme göstergesi
+- İptal edilebilir
+
+---
+
+## 🌍 Çok Dilli Destek
+
+Yerleşik diller: **Türkçe**, **İngilizce**
+
+Yeni dil eklemek için:
+
+1. `locales/tr.json` dosyasını kopyalayın
+2. JSON içindeki metinleri çevirin
+3. Araç çubuğundan **Dil dosyası yükle…** ile yükleyin
+
+Örnek dil dosyası:
+
+```json
+{
+  "code": "de",
+  "name": "Deutsch",
+  "strings": {
+    "app.name": "Audio Trimmer",
+    "toolbar.open": "Datei öffnen",
+    "status.ready": "Bereit."
+  }
+}
+```
+
+---
+
+## 📊 Desteklenen Formatlar
+
+### Giriş
+MP3, WAV, FLAC, OGG, M4A, AAC, OPUS, AIFF
+
+### Çıkış
+| Format | Kodlayıcı | Bitrate |
+|--------|-----------|---------|
+| MP3    | libmp3lame | 320/256/192/128 kbps |
+| WAV    | pcm_s16le | - |
+| FLAC   | flac | - |
+| OGG    | libvorbis | - |
+| M4A    | aac | 320/256/192/128 kbps |
+
+---
+
+## 🐛 Hata Raporlama
+
+Beklenmeyen hatalar otomatik olarak yakalanır ve kullanıcı dostu bir pencerede gösterilir.
+
+Teknik detaylar:
+- Tam hata izi (traceback)
+- Sistem bilgileri
+- Uygulama sürümü
+- Kütüphane sürümleri
+
+**Rapor gönderme**: `bethateknoloji@gmail.com`
+
+Günlük dosyası konumları:
+- **Windows**: `%APPDATA%\SesKirpici\betha Cut\logs\betha-cut.log`
+- **macOS**: `~/Library/Application Support/SesKirpici/betha Cut/logs/betha-cut.log`
+- **Linux**: `~/.local/share/SesKirpici/betha Cut/logs/betha-cut.log`
+
+---
+
+## ⚠️ Bilinen Sınırlamalar
+
+- Aynı anda tek dosya düzenleme
+- Kırpma yeniden kodlama yapar (akış kopyalama kullanılmaz)
+- WAV çıktısı 16-bit PCM
+- Ses efektleri, filtreler, miksaj özellikleri yok
+- Otomatik araç indirme şu anda yalnızca Windows için tanımlı
+
+---
+
+## 📜 Lisans
+
+Bu proje telif hakkı koruması altındadır. İndirip kullanabilirsiniz, kaynak kod verilmemektedir.
+
+FFmpeg ikili dosyaları GPL lisansı altındadır.
+
+---
+
+## 📞 İletişim
+
+- **E-posta**: bethateknoloji@gmail.com
+- **Web**: https://bethateknoloji.com.tr/betha-cut/
+
+---
+
+## 🙏 Teşekkürler
+
+- **FFmpeg**: https://ffmpeg.org
+- **Qt/PySide6**: https://www.qt.io
+- **QtAwesome**: https://github.com/spyder-ide/qtawesome
+- **BtbN FFmpeg Builds**: https://github.com/BtbN/FFmpeg-Builds
+
+---
+
+**Not**: Proje aktif geliştirme aşamasındadır. Önerileriniz için issue açabilirsiniz.
