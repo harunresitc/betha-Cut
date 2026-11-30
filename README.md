@@ -28,16 +28,14 @@ Temel işlevler internet bağlantısı gerektirmez; yalnızca açılışta iste�
 
 ## 📸 Ekran Görüntüleri
 <img width="1422" height="952" alt="Ekran-goruntusu-2026-10-30-230334-1" src="https://github.com/user-attachments/assets/da9dbea1-a618-4faa-8c9a-2f6cd56fa126" />
-> *Ekran görüntüleri buraya eklenecek*
-
----
-
 
 ---
 
 ## 📦 Paketlenmiş Sürümler
 
 https://bethateknoloji.com.tr/betha-cut/
+
+Mac ve Linux sürümü daha sonra yayınlanacak.
 
 ## 🔧 Teknik Detaylar
 
@@ -46,14 +44,6 @@ https://bethateknoloji.com.tr/betha-cut/
 - **FFmpeg**: Ses çözme, metadata okuma, kırpma ve dışa aktarma
 - **QtMultimedia**: Oynatma motoru
 - **NumPy**: Dalga formu verisi işleme
-
-### FFmpeg Keşif Sırası
-
-1. `SESKIRPICI_FFMPEG` / `FFMPEG_BINARY` ortam değişkenleri
-2. `bin/<platform>/` (ör. `bin/windows-x64/`)
-3. Kullanıcı araç klasörü (otomatik indirilen)
-4. `bin/` klasörü
-5. `PATH` ve yaygın kurulum dizinleri
 
 ### Araç İndirme
 
